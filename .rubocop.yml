@@ -1,8 +1,71 @@
-# Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+inherit_from:
+  - http://relaxed.ruby.style/rubocop.yml
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+inherit_gem:
+  prettier: rubocop.yml
+
+require:
+  - rubocop-rails
+
+AllCops:
+  NewCops: enable
+  DisplayStyleGuide: true
+  DisplayCopNames: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.2
+  Exclude:
+    - 'bin/*'
+    - 'vendor/**/*'
+    - 'node_modules/**/*'
+    - 'lib/jumpstart/**/*'
+    - 'tmp/**/*'
+    - 'db/migrate/201*'
+    - 'db/migrate/202[0-1]*'
+    - 'db/migrate/20220[1-7]*'
+    - 'db/migrate/20230[1-7]*'
+    - 'config/jumpstart/Gemfile'
+    - 'lib/tasks/recalculate_responses_overall_rating.rake'
+
+Rails/CreateTableWithTimestamps:
+  Exclude:
+    - db/schema.rb
+
+# TODO : REACTIVATE
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+# TODO : REACTIVATE
+Rails/UniqueValidationWithoutIndex:
+  Enabled: false
+
+# TODO : REACTIVATE
+Rails/LexicallyScopedActionFilter:
+  Enabled: false
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*.rb'
+    - 'Guardfile'
+    - 'config/environments/*.rb'
+    - 'lib/tasks/*.rake'
+    - 'shotgun_api_ruby.gemspec'
+
+Naming/AccessorMethodName:
+  Exclude:
+    - 'app/channels/application_cable/connection.rb'
+
+Naming/MemoizedInstanceVariableName:
+  Exclude:
+    - 'app/controllers/api/base_controller.rb'
+    - 'app/helpers/current_helper.rb'
+
+Lint/EmptyBlock:
+  Enabled: false
+
+### Prettier
+Style:
+  Enabled: false
+
+### New rubocop rules that are unapplicable in practice
+Rails/ThreeStateBooleanColumn:
+  Enabled: false
