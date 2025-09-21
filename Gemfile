@@ -53,7 +53,7 @@ group :development, :test do
 
   gem "prettier"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rspec-rails", "~> 6.0.0"
+  gem "rspec-rails", "~> 8.0.2"
   gem "rubocop"
   gem "rubocop-rails"
   gem "rubocop-rails-omakase", require: false
