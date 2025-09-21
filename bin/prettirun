@@ -1,0 +1,11 @@
+#! /bin/bash
+
+if [[ $1 = "origin" ]]; then
+  yarn prettier -c --cache './!(vendor)/**/!(schema).rb' Guardfile Rakefile Gemfile --plugin=@prettier/plugin-ruby 
+else
+  if [[ $1 = "-w" ]]; then
+    yarn prettier -w --cache './!(vendor)/**/!(schema).rb' Guardfile Rakefile Gemfile --plugin=@prettier/plugin-ruby $1
+  else
+    yarn prettier -c --cache './!(vendor)/**/!(schema).rb' Guardfile Rakefile Gemfile --plugin=@prettier/plugin-ruby $1
+  fi
+fi

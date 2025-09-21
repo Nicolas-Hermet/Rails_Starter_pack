@@ -50,6 +50,7 @@ group :development, :test do
   gem "factory_bot", "~> 6.4"
   gem "factory_bot_rails", "~> 6.4"
 
+  gem "prettier"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rspec-rails", "~> 6.0.0"
   gem "rubocop"
